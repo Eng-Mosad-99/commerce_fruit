@@ -1,11 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:svg_flutter/svg_flutter.dart';
 
+import '../../../core/routes/app_routes.dart';
 import '../../../utils/assets.dart';
 
-class SplashViewBody extends StatelessWidget {
+class SplashViewBody extends StatefulWidget {
   const SplashViewBody({super.key});
 
+  @override
+  State<SplashViewBody> createState() => _SplashViewBodyState();
+}
+
+class _SplashViewBodyState extends State<SplashViewBody> {
+
+   @override
+  void initState() {
+    super.initState();
+    executeNavigation();
+  }
+
+  void executeNavigation() {
+      Future.delayed(const Duration(seconds: 2), () {
+      Navigator.pushReplacementNamed(context, AppRoutes.onboarding);
+    });
+  }
+ 
   @override
   Widget build(BuildContext context) {
     return Column(
