@@ -5,6 +5,7 @@ import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/custom_text_field.dart';
 import '../../../../../core/widgets/password_field.dart';
 import 'have_an_account.dart';
+import 'terms_and_conditions.dart';
 
 class SignupViewBody extends StatefulWidget {
   const SignupViewBody({super.key});
@@ -37,6 +38,8 @@ class _SignupViewBodyState extends State<SignupViewBody> {
             ),
             const SizedBox(height: 16),
             PasswordField(onSaved: (passwordValue) {}),
+            const SizedBox(height: 16),
+            TermsAndConditions(onChanged: (value) {}),
             const SizedBox(height: 30),
             CustomButtons(text: 'إنشاء حساب جديد', onPressed: () {}),
             const SizedBox(height: 25),
