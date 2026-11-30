@@ -4,6 +4,8 @@ import 'package:fruit_hub_ecommerce/core/routes/app_routes.dart';
 import 'package:fruit_hub_ecommerce/core/routes/on_generate_route.dart';
 import 'package:fruit_hub_ecommerce/generated/l10n.dart';
 
+import 'core/utils/app_colors.dart';
+
 void main() {
   runApp(const FruitsHub());
 }
@@ -16,8 +18,14 @@ class FruitsHub extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      onGenerateRoute: generateRoute,
+       theme: ThemeData(
+        fontFamily: 'Cairo',
+        scaffoldBackgroundColor: Colors.white,
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primaryColor),
+      ),
       initialRoute: AppRoutes.splash,
+      onGenerateRoute: generateRoute,
+      locale: const Locale('ar'),
        localizationsDelegates: [
                 S.delegate,
                 GlobalMaterialLocalizations.delegate,

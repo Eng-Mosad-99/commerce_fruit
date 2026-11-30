@@ -32,6 +32,7 @@ class PageViewItem extends StatelessWidget {
                   bottom: 0,
                   right: 0,
                   left: 0,
+                  top: 16,
                   child: SvgPicture.asset(image),
                 ),
                 Visibility(
