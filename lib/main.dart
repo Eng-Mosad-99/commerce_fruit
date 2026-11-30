@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'features/splash/splash_view.dart';
+import 'package:fruit_hub_ecommerce/core/routes/app_routes.dart';
+import 'package:fruit_hub_ecommerce/core/routes/on_generate_route.dart';
 
 void main() {
   runApp(const FruitsHub());
@@ -13,7 +14,8 @@ class FruitsHub extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SplashView(),
+      onGenerateRoute: generateRoute,
+      initialRoute: AppRoutes.splash,
     );
   }
 }
