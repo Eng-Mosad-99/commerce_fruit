@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import '../../../../../core/routes/app_routes.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_styles.dart';
 
@@ -21,7 +22,7 @@ class DontHaveAnAccount extends StatelessWidget {
         children: <TextSpan>[
           TextSpan(
             recognizer: TapGestureRecognizer()..onTap = () {
-             
+              Navigator.pushNamed(context, AppRoutes.signUp);
             },
             text: ' قم بإنشاء حساب',
             style: TextStyles.semiBold13.copyWith(
