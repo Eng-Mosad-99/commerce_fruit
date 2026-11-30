@@ -4,9 +4,12 @@ import 'package:fruit_hub_ecommerce/core/routes/app_routes.dart';
 import 'package:fruit_hub_ecommerce/core/routes/on_generate_route.dart';
 import 'package:fruit_hub_ecommerce/generated/l10n.dart';
 
+import 'core/services/shared_prefs_singleton.dart';
 import 'core/utils/app_colors.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await PrefsSingleton.init();
   runApp(const FruitsHub());
 }
 
