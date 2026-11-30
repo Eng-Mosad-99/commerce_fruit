@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:svg_flutter/svg_flutter.dart';
 
+import '../../../../core/constants/constants.dart';
 import '../../../../core/routes/app_routes.dart';
+import '../../../../core/services/shared_prefs_singleton.dart';
 import '../../../../core/utils/app_styles.dart';
 
 class PageViewItem extends StatelessWidget {
@@ -40,6 +42,7 @@ class PageViewItem extends StatelessWidget {
                   visible: isVisible,
                   child: GestureDetector(
                     onTap: () {
+                         PrefsSingleton.setBool(KIsOnBoardingViewSeen, true);
                       Navigator.pushReplacementNamed(context, AppRoutes.login);
                     },
                     child: Padding(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/routes/app_routes.dart';
+import '../../../../core/services/shared_prefs_singleton.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/widgets/custom_button.dart';
 import 'onboarding_page_view.dart';
@@ -58,9 +59,13 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
           maintainAnimation: true,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-            child: CustomButtons(text: 'ابدأ الان', onPressed: () {
-              Navigator.pushReplacementNamed(context, AppRoutes.login);
-            }),
+            child: CustomButtons(
+              text: 'ابدأ الان',
+              onPressed: () {
+                PrefsSingleton.setBool(KIsOnBoardingViewSeen, true);
+                Navigator.pushReplacementNamed(context, AppRoutes.login);
+              },
+            ),
           ),
         ),
         const SizedBox(height: 35),
