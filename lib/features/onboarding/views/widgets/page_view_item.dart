@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:svg_flutter/svg_flutter.dart';
 
-import '../../../core/utils/app_styles.dart';
+import '../../../../core/routes/app_routes.dart';
+import '../../../../core/utils/app_styles.dart';
 
 class PageViewItem extends StatelessWidget {
   const PageViewItem({
@@ -38,7 +39,9 @@ class PageViewItem extends StatelessWidget {
                 Visibility(
                   visible: isVisible,
                   child: GestureDetector(
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.pushReplacementNamed(context, AppRoutes.login);
+                    },
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(

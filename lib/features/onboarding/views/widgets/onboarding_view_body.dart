@@ -1,9 +1,10 @@
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/constants.dart';
-import '../../../core/utils/app_colors.dart';
-import '../../../core/widgets/custom_button.dart';
+import '../../../../core/constants/constants.dart';
+import '../../../../core/routes/app_routes.dart';
+import '../../../../core/utils/app_colors.dart';
+import '../../../../core/widgets/custom_button.dart';
 import 'onboarding_page_view.dart';
 
 class OnboardingViewBody extends StatefulWidget {
@@ -57,7 +58,9 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
           maintainAnimation: true,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-            child: CustomButtons(text: 'ابدأ الان', onPressed: () {}),
+            child: CustomButtons(text: 'ابدأ الان', onPressed: () {
+              Navigator.pushReplacementNamed(context, AppRoutes.login);
+            }),
           ),
         ),
         const SizedBox(height: 35),
