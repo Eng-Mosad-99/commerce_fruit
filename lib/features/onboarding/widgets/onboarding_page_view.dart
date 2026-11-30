@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../../../core/utils/app_colors.dart';
+import '../../../core/utils/app_styles.dart';
 import '../../../core/utils/assets.dart';
 import 'page_view_item.dart';
 
@@ -16,14 +18,18 @@ final PageController pageController ;
           title: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('مرحبًا بك في',),
+              const Text('مرحبًا بك في', style: TextStyles.bold23),
               Text(
                 ' HUB',
-              
+                style: TextStyles.bold23.copyWith(
+                  color: AppColors.secondaryColor,
+                ),
               ),
               Text(
                 'Fruit',
-              
+                style: TextStyles.bold23.copyWith(
+                  color: AppColors.primaryColor,
+                ),
               ),
             ],
           ),

@@ -1,6 +1,9 @@
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/constants.dart';
+import '../../../core/utils/app_colors.dart';
+import '../../../core/widgets/custom_button.dart';
 import 'onboarding_page_view.dart';
 
 class OnboardingViewBody extends StatefulWidget {
@@ -36,18 +39,25 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
     return Column(
       children: [
         Expanded(child: OnboardingPageView(pageController: pageController)),
-        DotsIndicator(dotsCount: 2, position: 0, decorator: DotsDecorator()),
+        DotsIndicator(
+          dotsCount: 2,
+          position: 0,
+          decorator: DotsDecorator(
+            activeColor: AppColors.primaryColor,
+            color: currentPage == 1
+                ? AppColors.primaryColor
+                : AppColors.primaryColor.withOpacity(.5),
+          ),
+        ),
         const SizedBox(height: 30),
         Visibility(
           visible: currentPage == 1 ? true : false,
           maintainSize: true,
           maintainState: true,
           maintainAnimation: true,
-          child: ElevatedButton(
-            onPressed: () {
-              // Handle button press
-            },
-            child: const Text('ابدأ الان'),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+            child: CustomButtons(text: 'ابدأ الان', onPressed: () {}),
           ),
         ),
         const SizedBox(height: 35),

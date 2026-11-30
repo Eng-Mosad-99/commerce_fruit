@@ -1,6 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:svg_flutter/svg_flutter.dart';
+
+import '../../../core/utils/app_styles.dart';
 
 class PageViewItem extends StatelessWidget {
   const PageViewItem({
@@ -36,14 +37,14 @@ class PageViewItem extends StatelessWidget {
                 Visibility(
                   visible: isVisible,
                   child: GestureDetector(
-                    onTap: () {
-                    
-                    },
+                    onTap: () {},
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
                         'تخط',
-                       
+                        style: TextStyles.regular13.copyWith(
+                          color: const Color(0xFF949D9E),
+                        ),
                       ),
                     ),
                   ),
@@ -59,7 +60,9 @@ class PageViewItem extends StatelessWidget {
             child: Text(
               description,
               textAlign: TextAlign.center,
-            
+              style: TextStyles.semiBold13.copyWith(
+                color: const Color(0xFF4E5456),
+              ),
             ),
           ),
         ],
