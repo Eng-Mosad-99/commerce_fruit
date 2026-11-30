@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../utils/assets.dart';
+import '../../../core/utils/assets.dart';
 import 'page_view_item.dart';
 
 class OnboardingPageView extends StatelessWidget {

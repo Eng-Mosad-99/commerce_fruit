@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:svg_flutter/svg_flutter.dart';
 
 import '../../../core/routes/app_routes.dart';
-import '../../../utils/assets.dart';
+import '../../../core/utils/assets.dart';
 
 class SplashViewBody extends StatefulWidget {
   const SplashViewBody({super.key});
