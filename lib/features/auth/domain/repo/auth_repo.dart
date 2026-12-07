@@ -1,6 +1,8 @@
+import 'package:dartz/dartz.dart';
+import '../../../../core/errors/failures.dart';
 import '../entity/user_entity.dart';
 abstract class AuthRepo {
-  Future<UserEntity> createUserWithEmailAndPassword(
+  Future<Either<Failures, UserEntity>> createUserWithEmailAndPassword(
     String email,
     String password,
   );
