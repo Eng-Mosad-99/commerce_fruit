@@ -1,25 +1,38 @@
+import 'dart:developer';
+
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:fruit_hub_ecommerce/core/errors/exceptions.dart';
 
 class FirebaseAuthService {
-  // Add your Firebase authentication methods here
-  Future<User> createUserWithEmailAndPassword(String email, String password) async {
+    Future<User> createUserWithEmailAndPassword(
+      {required String email, required String password}) async {
     try {
-  final credential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
-    email: email,
-    password: password,
-  );
-  return credential.user!;
-} on FirebaseAuthException catch (e) {
-  if (e.code == 'weak-password') {
-    // print('The password provided is too weak.');
-    throw Exception('The password provided is too weak.');
-  } else if (e.code == 'email-already-in-use') {
-    // print('The account already exists for that email.');
-    throw Exception('The account already exists for that email.');
-  }
-} catch (e) {
-  // print(e);
-  throw Exception('An error occurred while creating the user.');
-}
+      final credential =
+          await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      return credential.user!;
+    } on FirebaseAuthException catch (e) {
+      log("Exception in FirebaseAuthService.createUserWithEmailAndPassword: ${e.toString()} and code is ${e.code}");
+      if (e.code == 'weak-password') {
+        throw CustomException(message: 'الرقم السري ضعيف جداً.');
+      } else if (e.code == 'email-already-in-use') {
+        throw CustomException(
+            message: 'لقد قمت بالتسجيل مسبقاً. الرجاء تسجيل الدخول.');
+      } else if (e.code == 'unknown') {
+        throw CustomException(message: e.message??'An internal error has occurred.unexpected end of stream on com.android.okhttp.Address@7ab0d53f');
+      } else if (e.code == 'network-request-failed') {
+        throw CustomException(message: 'تاكد من اتصالك بالانترنت.');
+      } else {
+        throw CustomException(
+            message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.');
+      }
+    } catch (e) {
+      log("Exception in FirebaseAuthService.createUserWithEmailAndPassword: ${e.toString()}");
 
-  }}
+      throw CustomException(
+          message: 'لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى. ${e.toString()}');
+    }
+  }
+}
