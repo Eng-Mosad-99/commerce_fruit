@@ -11,6 +11,7 @@ class FirebaseAuthService {
           await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: email,
         password: password,
+        
       );
       return credential.user!;
     } on FirebaseAuthException catch (e) {
