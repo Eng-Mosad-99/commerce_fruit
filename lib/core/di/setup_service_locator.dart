@@ -1,0 +1,21 @@
+import 'package:get_it/get_it.dart';
+
+import '../../features/auth/data/repos/auth_repo_impl.dart';
+import '../../features/auth/domain/repo/auth_repo.dart';
+import '../../features/auth/presentation/managers/signup_cubit/sign_up_cubit.dart';
+import '../services/firebase_auth_service.dart';
+
+final getIt = GetIt.instance;
+
+Future<void> setupServiceLocator() async {
+  getIt.registerLazySingleton<FirebaseAuthService>(() => FirebaseAuthService());
+  getIt.registerLazySingleton<AuthRepo>(
+    () => AuthRepoImpl(
+       getIt<FirebaseAuthService>(),
+     
+    ),
+  );
+
+  getIt.registerFactory(() => SignUpCubit(getIt<AuthRepo>()));
+ 
+}
