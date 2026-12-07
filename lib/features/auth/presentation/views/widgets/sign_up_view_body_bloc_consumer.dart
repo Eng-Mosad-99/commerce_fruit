@@ -17,7 +17,7 @@ class SignUpViewBodyBlocConsumer extends StatelessWidget {
         if (state is SignUpSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(state.user.name),
+        content: Text(state.user.email),
         backgroundColor: Colors.green,
       ),
     );
