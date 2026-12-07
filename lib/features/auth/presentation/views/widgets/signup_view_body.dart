@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/constants.dart';
+import '../../../../../core/helper/build_error_bar.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/custom_text_field.dart';
 import '../../../../../core/widgets/password_field.dart';
+import '../../managers/signup_cubit/sign_up_cubit.dart';
 import 'have_an_account.dart';
 import 'terms_and_conditions.dart';
 
@@ -15,36 +18,79 @@ class SignupViewBody extends StatefulWidget {
 }
 
 class _SignupViewBodyState extends State<SignupViewBody> {
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
+  late String name, email, password;
+  late bool isTermsChecked = false;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
       child: SingleChildScrollView(
-        child: Column(
-          children: <Widget>[
-            const SizedBox(height: 24),
-            CustomTextField(
-              hintText: 'الاسم كامل',
-
-              onSaved: (nameValue) {},
-              textInputType: TextInputType.name,
-            ),
-            const SizedBox(height: 16),
-            CustomTextField(
-              hintText: 'البريد الإلكتروني',
-              onSaved: (emailValue) {},
-
-              textInputType: TextInputType.emailAddress,
-            ),
-            const SizedBox(height: 16),
-            PasswordField(onSaved: (passwordValue) {}),
-            const SizedBox(height: 16),
-            TermsAndConditions(onChanged: (value) {}),
-            const SizedBox(height: 30),
-            CustomButtons(text: 'إنشاء حساب جديد', onPressed: () {}),
-            const SizedBox(height: 25),
-            const HaveAnAccount(),
-          ],
+        child: Form(
+          key: formKey,
+          autovalidateMode: autovalidateMode,
+          child: Column(
+            children: <Widget>[
+              const SizedBox(height: 24),
+              CustomTextField(
+                hintText: 'الاسم كامل',
+                onSaved: (nameValue) {
+                  name = nameValue!;
+                },
+                textInputType: TextInputType.name,
+              ),
+              const SizedBox(height: 16),
+              CustomTextField(
+                hintText: 'البريد الإلكتروني',
+                onSaved: (emailValue) {
+                  email = emailValue!;
+                },
+                
+                textInputType: TextInputType.emailAddress,
+              ),
+              const SizedBox(height: 16),
+              PasswordField(
+                onSaved: (passwordValue) {
+                  password = passwordValue!;
+                },
+              ),
+              const SizedBox(height: 16),
+              TermsAndConditions(
+                onChanged: (value) {
+                  isTermsChecked = value;
+                },
+              ),
+              const SizedBox(height: 30),
+              CustomButtons(
+                text: 'إنشاء حساب جديد',
+                onPressed: () {
+                  if (formKey.currentState!.validate()) {
+                    formKey.currentState!.save();
+                    if (isTermsChecked) {
+                      context
+                          .read<SignUpCubit>()
+                          .createUserWithEmailAndPassword(
+                            email: email,
+                            password: password,
+                            name: name,
+                          );
+                    } else {
+                      buildErrorBar(
+                        context,
+                        'يجب الموافقة على الشروط والأحكام للمتابعة',
+                      );
+                    }
+                  } else {
+                    autovalidateMode = AutovalidateMode.always;
+                  }
+                },
+              ),
+              const SizedBox(height: 25),
+              const HaveAnAccount(),
+            ],
+          ),
         ),
       ),
     );

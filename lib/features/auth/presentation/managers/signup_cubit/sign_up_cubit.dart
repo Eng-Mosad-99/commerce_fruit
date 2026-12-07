@@ -10,7 +10,7 @@ class SignUpCubit extends Cubit<SignUpState> {
   SignUpCubit(this.authRepo) : super(SignUpInitial());
   final AuthRepo authRepo;
 
-  void signUp(String email, String password, String name) async {
+  void createUserWithEmailAndPassword({required String email, required String password, required String name}) async {
     emit(SignUpLoading());
     final result = await authRepo.createUserWithEmailAndPassword(
       email,
