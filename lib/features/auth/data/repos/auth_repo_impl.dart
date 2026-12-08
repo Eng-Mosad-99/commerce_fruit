@@ -80,4 +80,27 @@ class AuthRepoImpl extends AuthRepo {
       );
     }
   }
+
+  @override
+  Future<Either<Failures, UserEntity>> signInWithFacebook() async {
+    User? user;
+    try {
+      user = await _firebaseAuthService.signInWithFacebook();
+      UserModel userModel = UserModel.fromFirebaseUser(user);
+      return Right(userModel);
+    } on CustomException catch (e) {
+      log('Custom Exception in signInWithFacebook ==> ${e.message}');
+      
+      return Left(ServerFailure(message: e.message));
+    } catch (e) {
+      log('Error in signInWithFacebook ==> ${e.toString()}');
+      
+      return Left(
+        ServerFailure(
+         message: 'An unknown error occurred in signInWithFacebook ==> ${e.toString()}',
+        ),
+      );
+    }
+  }
+
 }
