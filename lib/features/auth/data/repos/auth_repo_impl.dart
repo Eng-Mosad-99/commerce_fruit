@@ -1,4 +1,7 @@
+import 'dart:developer';
+
 import 'package:dartz/dartz.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fruit_hub_ecommerce/features/auth/domain/entity/user_entity.dart';
 
 import '../../../../core/errors/exceptions.dart';
@@ -51,6 +54,28 @@ class AuthRepoImpl extends AuthRepo {
       return Left(
         ServerFailure(
           message: 'لقد حدث خطأ ما. ${e.toString()}',
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<Failures, UserEntity>> signInWithGoogle() async {
+    User? user;
+    try {
+      user = await _firebaseAuthService.signInWithGoogle();
+      UserModel userModel = UserModel.fromFirebaseUser(user);
+      return Right(userModel);
+    } on CustomException catch (e) {
+      log('Custom Exception in signInWithGoogle ==> ${e.message}');
+     
+      return Left(ServerFailure(message: e.message));
+    } catch (e) {
+      log('Error in signInWithGoogle ==> ${e.toString()}');
+      
+      return Left(
+        ServerFailure(
+          message: 'An unknown error occurred in signInWithGoogle ==> ${e.toString()}',
         ),
       );
     }
