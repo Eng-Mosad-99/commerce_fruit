@@ -160,5 +160,7 @@ class FirebaseAuthService {
     final digest = sha256.convert(bytes);
     return digest.toString();
   }
-
+Future deleteUser() async {
+    await FirebaseAuth.instance.currentUser!.delete();
+  }
 }
