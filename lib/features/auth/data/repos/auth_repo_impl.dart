@@ -103,4 +103,10 @@ class AuthRepoImpl extends AuthRepo {
     }
   }
 
+  @override
+  Future<dynamic> addUserData({required UserEntity user}) {
+    // TODO: implement addUserData
+    throw UnimplementedError();
+  }
+
 }
