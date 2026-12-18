@@ -6,14 +6,16 @@ import 'package:fruit_hub_ecommerce/features/auth/domain/entity/user_entity.dart
 
 import '../../../../core/errors/exceptions.dart';
 import '../../../../core/errors/failures.dart';
+import '../../../../core/services/database_service.dart';
 import '../../../../core/services/firebase_auth_service.dart';
 import '../../domain/repo/auth_repo.dart';
 import '../models/user_model.dart';
 
 class AuthRepoImpl extends AuthRepo {
   final FirebaseAuthService _firebaseAuthService;
+  final DatabaseService _databaseService;
 
-  AuthRepoImpl(this._firebaseAuthService);
+  AuthRepoImpl(this._firebaseAuthService, this._databaseService);
 
   @override
   Future<Either<Failures, UserEntity>> createUserWithEmailAndPassword(
@@ -31,16 +33,15 @@ class AuthRepoImpl extends AuthRepo {
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
-      return Left(
-        ServerFailure(
-          message: 'لقد حدث خطأ ما. ${e.toString()}',
-        ),
-      );
+      return Left(ServerFailure(message: 'لقد حدث خطأ ما. ${e.toString()}'));
     }
   }
 
   @override
-  Future<Either<Failures, UserEntity>> signInWithEmailAndPassword(String email, String password) async {
+  Future<Either<Failures, UserEntity>> signInWithEmailAndPassword(
+    String email,
+    String password,
+  ) async {
     try {
       final user = await _firebaseAuthService.signInWithEmailAndPassword(
         email: email,
@@ -51,11 +52,7 @@ class AuthRepoImpl extends AuthRepo {
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
-      return Left(
-        ServerFailure(
-          message: 'لقد حدث خطأ ما. ${e.toString()}',
-        ),
-      );
+      return Left(ServerFailure(message: 'لقد حدث خطأ ما. ${e.toString()}'));
     }
   }
 
@@ -68,14 +65,15 @@ class AuthRepoImpl extends AuthRepo {
       return Right(userModel);
     } on CustomException catch (e) {
       log('Custom Exception in signInWithGoogle ==> ${e.message}');
-     
+
       return Left(ServerFailure(message: e.message));
     } catch (e) {
       log('Error in signInWithGoogle ==> ${e.toString()}');
-      
+
       return Left(
         ServerFailure(
-          message: 'An unknown error occurred in signInWithGoogle ==> ${e.toString()}',
+          message:
+              'An unknown error occurred in signInWithGoogle ==> ${e.toString()}',
         ),
       );
     }
@@ -90,23 +88,26 @@ class AuthRepoImpl extends AuthRepo {
       return Right(userModel);
     } on CustomException catch (e) {
       log('Custom Exception in signInWithFacebook ==> ${e.message}');
-      
+
       return Left(ServerFailure(message: e.message));
     } catch (e) {
       log('Error in signInWithFacebook ==> ${e.toString()}');
-      
+
       return Left(
         ServerFailure(
-         message: 'An unknown error occurred in signInWithFacebook ==> ${e.toString()}',
+          message:
+              'An unknown error occurred in signInWithFacebook ==> ${e.toString()}',
         ),
       );
     }
   }
 
   @override
-  Future<dynamic> addUserData({required UserEntity user}) {
-    // TODO: implement addUserData
-    throw UnimplementedError();
+  Future<void> addUserData({required UserEntity user}) async {
+    await _databaseService.addData(
+      path: 'users',
+      data: user.toMap(),
+      documentID: user.uId,
+    );
   }
-
 }
