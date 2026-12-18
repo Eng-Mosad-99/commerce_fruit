@@ -19,24 +19,32 @@ class AuthRepoImpl extends AuthRepo {
   AuthRepoImpl(this._firebaseAuthService, this._databaseService);
 
   @override
-  Future<Either<Failures, UserEntity>> createUserWithEmailAndPassword(
-    String email,
-    String password,
-    String name,
-  ) async {
+  Future<Either<Failures, UserEntity>> createUserWithEmailAndPassword({
+    required String email,
+    required String password,
+    required String name,
+  }) async {
+    User? user;
     try {
-      final user = await _firebaseAuthService.createUserWithEmailAndPassword(
+      user = await _firebaseAuthService.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
-      var userEntity = UserModel.fromFirebaseUser(user);
+      var userEntity = UserEntity(uId: user.uid, name: name, email: email);
       await addUserData(user: userEntity);
-
       return Right(userEntity);
     } on CustomException catch (e) {
+      await deleteUser(user);
       return Left(ServerFailure(message: e.message));
     } catch (e) {
-      return Left(ServerFailure(message: 'لقد حدث خطأ ما. ${e.toString()}'));
+      if (user != null) {
+        await _firebaseAuthService.deleteUser();
+      }
+      return Left(
+        ServerFailure(
+          message: 'An unknown error occurred in createUserWithEmailAndPassword ==> ${e.toString()}',
+        ),
+      );
     }
   }
 
