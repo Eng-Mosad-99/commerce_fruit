@@ -6,7 +6,6 @@ import 'package:fruit_hub_ecommerce/core/routes/app_routes.dart';
 import 'package:fruit_hub_ecommerce/core/routes/on_generate_route.dart';
 import 'package:fruit_hub_ecommerce/firebase_options.dart';
 import 'package:fruit_hub_ecommerce/generated/l10n.dart';
-
 import 'core/di/setup_service_locator.dart';
 import 'core/helper/my_bloc_observer.dart';
 import 'core/services/shared_prefs_singleton.dart';

@@ -22,7 +22,7 @@ class DontHaveAnAccount extends StatelessWidget {
         children: <TextSpan>[
           TextSpan(
             recognizer: TapGestureRecognizer()..onTap = () {
-              Navigator.pushNamed(context, AppRoutes.signUp);
+              Navigator.pushNamed(context, AppRoutes.signUp );
             },
             text: ' قم بإنشاء حساب',
             style: TextStyles.semiBold13.copyWith(
