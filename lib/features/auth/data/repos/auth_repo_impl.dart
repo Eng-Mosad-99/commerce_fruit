@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:fruit_hub_ecommerce/core/utils/backend_endpoints.dart';
 import 'package:fruit_hub_ecommerce/features/auth/domain/entity/user_entity.dart';
 
 import '../../../../core/errors/exceptions.dart';
@@ -28,8 +29,10 @@ class AuthRepoImpl extends AuthRepo {
         email: email,
         password: password,
       );
+      var userEntity = UserModel.fromFirebaseUser(user);
+      await addUserData(user: userEntity);
 
-      return Right(UserModel.fromFirebaseUser(user));
+      return Right(userEntity);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.message));
     } catch (e) {
@@ -105,7 +108,7 @@ class AuthRepoImpl extends AuthRepo {
   @override
   Future<void> addUserData({required UserEntity user}) async {
     await _databaseService.addData(
-      path: 'users',
+      path: BackendEndpoints.addUserData,
       data: user.toMap(),
       documentID: user.uId,
     );
